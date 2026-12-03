@@ -1,0 +1,43 @@
+1. What happens if users choose "Cancel"?
+
+In ChooseOption.java, calling JOptionPane.showConfirmDialog(null, ...) displays three default buttons: Yes, No, and Cancel.
+- When the user clicks "Cancel", showConfirmDialog returns JOptionPane.CANCEL_OPTION (value 2). (If the user closes the dialog with the X button, it returns JOptionPane.CLOSED_OPTION, value -1.)
+- Because the program evaluates the ternary condition:
+  (option == JOptionPane.YES_OPTION ? "Yes" : "No")
+  the comparison (2 == 0) is false.
+- As a result, the program displays "You've chosen:No" even though the user selected "Cancel".
+
+To handle "Cancel" properly, we should check JOptionPane.YES_OPTION, JOptionPane.NO_OPTION, and JOptionPane.CANCEL_OPTION separately with if-else or switch.
+
+2. How to customize the options to users?
+
+a) Only two standard options ("Yes" and "No"):
+Use the overloaded showConfirmDialog method with JOptionPane.YES_NO_OPTION:
+
+int option = JOptionPane.showConfirmDialog(
+        null,
+        "Do you want to change to the first class ticket?",
+        "Confirmation",
+        JOptionPane.YES_NO_OPTION
+);
+
+b) Custom options ("I do" and "I don't"):
+Use JOptionPane.showOptionDialog and pass an array of custom button labels:
+
+Object[] options = {"I do", "I don't"};
+int option = JOptionPane.showOptionDialog(
+        null,
+        "Do you want to change to the first class ticket?",
+        "Confirmation",
+        JOptionPane.YES_NO_OPTION,
+        JOptionPane.QUESTION_MESSAGE,
+        null,
+        options,
+        options[0]
+);
+
+showOptionDialog returns the index of the selected button in the options array (0 for "I do", 1 for "I don't", or -1 if the dialog is closed). To display the chosen option:
+
+if (option >= 0) {
+    JOptionPane.showMessageDialog(null, "You've chosen: " + options[option]);
+}
